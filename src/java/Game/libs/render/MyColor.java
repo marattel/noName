@@ -74,6 +74,15 @@ public final class MyColor{
         return b;
     }
 
+
+    public MyColor interpolateColor(MyColor color2, double progress) {
+        double r = this.getRed() * (1 - progress) + color2.getRed() * progress;
+        double g = this.getGreen() * (1 - progress) + color2.getGreen() * progress;
+        double b = this.getBlue() * (1 - progress) + color2.getBlue() * progress;
+        double a = this.getA() * (1 - progress) + color2.getA() * progress;
+        return new MyColor(r, g, b, a);
+    }
+
     public javafx.scene.paint.Color toJavaFXColor(){
         return new javafx.scene.paint.Color(r, g, b, a);
     }

@@ -96,6 +96,18 @@ public class DevConsole implements Runnable{
                         holst.clearScreen(new MyColor(1,1,1));
                 }else if (commands[i].equals("renderLevel")) {
                     render.setRenderLevel(Integer.parseInt(commands[i+1]));
+                }else if (commands[i].equals("imp")) {
+                    if (commands[i+1].equals("1")){
+                        render.render();
+                        javafx.application.Platform.runLater(() -> {
+                            List<Dot> dots = render.getDotsToRender();
+                            for (int index = 0; index < dots.size(); index++) {
+                                holst.setPixel(dots.get(index));
+                            }
+                            holst.drawAllDots();
+                            outConsole.println("готово!");
+                        });
+                    }
                 }else {
                     outConsole.println("Нет такой команды!");
                 }

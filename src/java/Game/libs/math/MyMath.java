@@ -1,7 +1,7 @@
 package libs.math;
 
 public class MyMath {
-    private static final float eps = 1e-9f;
+    public static final float eps = 1e-9f;
 
     public static float abs(float a){
         if (a < 0){
